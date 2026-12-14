@@ -135,7 +135,10 @@ def load_xauusd_bid_ask_csv(
             raise ValueError(f"row {row_number}: empty field")
 
         timestamp = _timestamp(row["timestamp"], row_number)
-        offset = int(timestamp.utcoffset().total_seconds() // 60)
+        offset_seconds = int(timestamp.utcoffset().total_seconds())
+        if offset_seconds % 60:
+            raise ValueError(f"row {row_number}: UTC offset must use whole minutes")
+        offset = offset_seconds // 60
         if expected_timezone_offset_minutes is not None and offset != expected_timezone_offset_minutes:
             raise ValueError(f"row {row_number}: timestamp offset does not match source manifest")
         if previous is not None:
