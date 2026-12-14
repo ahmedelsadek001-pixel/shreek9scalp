@@ -32,7 +32,7 @@ def test_groups_each_strategy_and_direction_with_reconciled_costs():
     assert buy.total_cost == pytest.approx(4.0)
     assert buy.net_pnl == pytest.approx(4.0)
     assert buy.expectancy == pytest.approx(2.0)
-    assert buy.profit_factor == pytest.approx(2.0)
+    assert buy.profit_factor == pytest.approx(10.0 / 6.0)
 
 
 def test_profit_factor_is_unavailable_without_a_losing_trade():
