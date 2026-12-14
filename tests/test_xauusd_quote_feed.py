@@ -84,7 +84,7 @@ def test_rejects_invalid_flags_and_timezone_policy():
 
 
 def test_rejects_empty_feed_and_non_text_stream():
-    with pytest.raises(ValueError, match="empty"):
+    with pytest.raises(ValueError, match="no data rows"):
         load_xauusd_bid_ask_csv("timestamp,bid,ask\n")
 
     class BinaryStream:
