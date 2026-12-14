@@ -43,7 +43,7 @@ def attribute_by_strategy_and_direction(
         if direction not in ("BUY", "SELL"):
             raise ValueError("trade direction must be BUY or SELL")
         numeric = (
-            trade.gross_pnl, trade.cost, trade.net_pnl,
+            trade.gross_pnl, trade.costs, trade.net_pnl,
             trade.spread_cost, trade.slippage_cost, trade.commission_cost,
         )
         if any(type(value) not in (int, float) or not isfinite(float(value)) for value in numeric):
@@ -53,12 +53,12 @@ def attribute_by_strategy_and_direction(
             float(trade.slippage_cost),
             float(trade.commission_cost),
         )
-        if any(value < 0 for value in components) or trade.cost < 0:
+        if any(value < 0 for value in components) or trade.costs < 0:
             raise ValueError("trade costs must be non-negative")
-        if not isclose(sum(components), float(trade.cost), rel_tol=1e-9, abs_tol=1e-9):
+        if not isclose(sum(components), float(trade.costs), rel_tol=1e-9, abs_tol=1e-9):
             raise ValueError("trade cost components do not reconcile to total cost")
         if not isclose(
-            float(trade.gross_pnl) - float(trade.cost),
+            float(trade.gross_pnl) - float(trade.costs),
             float(trade.net_pnl),
             rel_tol=1e-9,
             abs_tol=1e-9,
