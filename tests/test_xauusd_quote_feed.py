@@ -62,7 +62,7 @@ def test_rejects_out_of_order_ticks_but_preserves_equal_timestamps():
 
 def test_rejects_unknown_or_duplicate_columns_and_empty_rows():
     with pytest.raises(ValueError, match="surrounding whitespace"):
-        load_xauusd_bid_ask_csv("timestamp, bid,ask\\n2026-12-01T09:00:00Z,1,2\\n")
+        load_xauusd_bid_ask_csv("timestamp, bid,ask\n2026-12-01T09:00:00Z,1,2\n")
     with pytest.raises(ValueError, match="supported optional columns"):
         load_xauusd_bid_ask_csv("timestamp,bid,ask,magic\n2026-12-01T09:00:00Z,1,2,3\n")
     with pytest.raises(ValueError, match="duplicate column"):
