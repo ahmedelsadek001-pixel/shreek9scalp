@@ -114,6 +114,8 @@ def load_xauusd_bid_ask_csv(
     if reader.fieldnames is None:
         raise ValueError("quote CSV must contain a header")
     fields = tuple(field.strip() for field in reader.fieldnames if field is not None)
+    if fields != tuple(reader.fieldnames):
+        raise ValueError("quote CSV header names must not contain surrounding whitespace")
     if len(fields) != len(set(fields)):
         raise ValueError("quote CSV contains duplicate column names")
     field_set = set(fields)
