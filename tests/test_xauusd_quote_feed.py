@@ -86,5 +86,17 @@ def test_rejects_invalid_flags_and_timezone_policy():
 def test_rejects_empty_feed_and_non_text_stream():
     with pytest.raises(ValueError, match="empty"):
         load_xauusd_bid_ask_csv("timestamp,bid,ask\n")
+
+    class BinaryStream:
+        def read(self):
+            return b"timestamp,bid,ask\n"
+
     with pytest.raises(ValueError, match="return text"):
-        load_xauusd_bid_ask_csv(StringIO(""))
+        load_xauusd_bid_ask_csv(BinaryStream())
+
+
+def test_rejects_timezone_offsets_with_second_precision():
+    with pytest.raises(ValueError, match="whole minutes"):
+        load_xauusd_bid_ask_csv(
+            "timestamp,bid,ask\n2026-12-01T09:00:00+00:00:30,1,2\n"
+        )
